@@ -1,0 +1,876 @@
+{
+ "label": "SIMULATION",
+ "note": "SIMULATION of a 2-RX receive-only Pluto+ + clock + ESP32 node; not hardware",
+ "H": 60,
+ "train_seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "test_seeds": [
+  100,
+  101,
+  102,
+  103
+ ],
+ "epochs_per_run": 6000,
+ "taskA": {
+  "thermal=1,faults=0.0": {
+   "persistence": 539.2947492161901,
+   "mean_predictor": 3818.529425540911,
+   "sets": {
+    "full(7)": {
+     "ridge": 357.9210157525036,
+     "hgb": 483.24369934060945
+    },
+    "reduced(t,f,phi)": {
+     "ridge": 431.13972161232664,
+     "hgb": 470.2868758161595
+    },
+    "-time": {
+     "ridge": 357.9090008222458,
+     "hgb": 493.2300118355681
+    },
+    "-frequency": {
+     "ridge": 483.91810285584063,
+     "hgb": 489.8349068734462
+    },
+    "-phase": {
+     "ridge": 358.5572142433507,
+     "hgb": 506.13327329437635
+    },
+    "-power": {
+     "ridge": 358.6567204832124,
+     "hgb": 475.11168651096904
+    },
+    "-energy": {
+     "ridge": 367.12919403386604,
+     "hgb": 468.84672663490954
+    },
+    "-information": {
+     "ridge": 357.95859133878105,
+     "hgb": 471.7720288792795
+    },
+    "-uncertainty": {
+     "ridge": 357.91545416373083,
+     "hgb": 466.556048357501
+    },
+    "reduced+power": {
+     "ridge": 366.6209396742269,
+     "hgb": 418.37638982442934
+    },
+    "reduced+energy": {
+     "ridge": 358.4304374067172,
+     "hgb": 517.8516245864951
+    },
+    "reduced+information": {
+     "ridge": 431.2025042648375,
+     "hgb": 505.87128985794027
+    },
+    "reduced+uncertainty": {
+     "ridge": 431.14996091911206,
+     "hgb": 514.9081508721544
+    },
+    "-power-energy": {
+     "ridge": 431.481917594838,
+     "hgb": 519.5129774499252
+    },
+    "-information-uncertainty": {
+     "ridge": 357.70208155482493,
+     "hgb": 501.47663166824896
+    }
+   }
+  },
+  "thermal=1,faults=0.02": {
+   "persistence": 570.0741878553024,
+   "mean_predictor": 3818.529425540911,
+   "sets": {
+    "full(7)": {
+     "ridge": 378.6721407471676,
+     "hgb": 491.79108264911895
+    },
+    "reduced(t,f,phi)": {
+     "ridge": 448.13242613651454,
+     "hgb": 482.3060200238668
+    },
+    "-time": {
+     "ridge": 378.7282619820944,
+     "hgb": 496.17404554155416
+    },
+    "-frequency": {
+     "ridge": 519.3487464772762,
+     "hgb": 523.5222699709043
+    },
+    "-phase": {
+     "ridge": 381.56331737265543,
+     "hgb": 512.6621664012044
+    },
+    "-power": {
+     "ridge": 383.50512526887246,
+     "hgb": 472.89242010251945
+    },
+    "-energy": {
+     "ridge": 386.6114657914444,
+     "hgb": 481.8657487180577
+    },
+    "-information": {
+     "ridge": 378.69057875825115,
+     "hgb": 486.56608836740554
+    },
+    "-uncertainty": {
+     "ridge": 378.67517842755103,
+     "hgb": 501.3365992450606
+    },
+    "reduced+power": {
+     "ridge": 386.09331712188043,
+     "hgb": 435.9795966083759
+    },
+    "reduced+energy": {
+     "ridge": 383.2526064722564,
+     "hgb": 523.4064439466631
+    },
+    "reduced+information": {
+     "ridge": 448.2161084579482,
+     "hgb": 520.8586862460991
+    },
+    "reduced+uncertainty": {
+     "ridge": 448.1344199763807,
+     "hgb": 514.0995056873714
+    },
+    "-power-energy": {
+     "ridge": 448.48875684665444,
+     "hgb": 519.284594952485
+    },
+    "-information-uncertainty": {
+     "ridge": 378.4318146857576,
+     "hgb": 517.0183924775032
+    }
+   }
+  },
+  "thermal=0,faults=0.0": {
+   "persistence": 443.3693376363555,
+   "mean_predictor": 2043.5212395148005,
+   "sets": {
+    "full(7)": {
+     "ridge": 301.5275008500763,
+     "hgb": 301.01204398044
+    },
+    "reduced(t,f,phi)": {
+     "ridge": 301.40577434621986,
+     "hgb": 289.55659356110846
+    },
+    "-time": {
+     "ridge": 301.49688985882756,
+     "hgb": 302.4020904679687
+    },
+    "-frequency": {
+     "ridge": 443.1279058459916,
+     "hgb": 446.57972248169324
+    },
+    "-phase": {
+     "ridge": 302.2519788946591,
+     "hgb": 311.2919238624631
+    },
+    "-power": {
+     "ridge": 301.5366232403643,
+     "hgb": 305.2876509632909
+    },
+    "-energy": {
+     "ridge": 301.53635385921706,
+     "hgb": 291.93521954588357
+    },
+    "-information": {
+     "ridge": 301.52107752800543,
+     "hgb": 316.6102741652652
+    },
+    "-uncertainty": {
+     "ridge": 301.5389096638628,
+     "hgb": 300.2130529483634
+    },
+    "reduced+power": {
+     "ridge": 301.43248866908164,
+     "hgb": 295.96310152051416
+    },
+    "reduced+energy": {
+     "ridge": 301.43558411931144,
+     "hgb": 305.68945486394006
+    },
+    "reduced+information": {
+     "ridge": 301.52852799748035,
+     "hgb": 284.91550082270874
+    },
+    "reduced+uncertainty": {
+     "ridge": 301.5046784075735,
+     "hgb": 283.39397044221465
+    },
+    "-power-energy": {
+     "ridge": 301.5173361387518,
+     "hgb": 272.2710932241841
+    },
+    "-information-uncertainty": {
+     "ridge": 301.4272369369038,
+     "hgb": 303.0551321963834
+    }
+   }
+  },
+  "thermal=0,faults=0.02": {
+   "persistence": 479.25824903393,
+   "mean_predictor": 2043.5212395148005,
+   "sets": {
+    "full(7)": {
+     "ridge": 324.0538043740013,
+     "hgb": 314.3569606564648
+    },
+    "reduced(t,f,phi)": {
+     "ridge": 323.99729895243263,
+     "hgb": 299.0571525849216
+    },
+    "-time": {
+     "ridge": 324.12270273338373,
+     "hgb": 320.7922059586619
+    },
+    "-frequency": {
+     "ridge": 479.04294150839223,
+     "hgb": 483.84165469434555
+    },
+    "-phase": {
+     "ridge": 327.1298369483382,
+     "hgb": 323.0778405239947
+    },
+    "-power": {
+     "ridge": 324.05725209585285,
+     "hgb": 322.88114639635796
+    },
+    "-energy": {
+     "ridge": 324.06633548079833,
+     "hgb": 305.0768315456527
+    },
+    "-information": {
+     "ridge": 324.0968054777951,
+     "hgb": 318.1527249564827
+    },
+    "-uncertainty": {
+     "ridge": 324.0720533207046,
+     "hgb": 314.24744429021337
+    },
+    "reduced+power": {
+     "ridge": 324.03508056722745,
+     "hgb": 311.79409827052126
+    },
+    "reduced+energy": {
+     "ridge": 324.02637714146863,
+     "hgb": 329.2999573661453
+    },
+    "reduced+information": {
+     "ridge": 324.05553315119977,
+     "hgb": 302.70211882912804
+    },
+    "reduced+uncertainty": {
+     "ridge": 324.0728206108556,
+     "hgb": 289.92919519917814
+    },
+    "-power-energy": {
+     "ridge": 324.03789404582403,
+     "hgb": 286.74436837239506
+    },
+    "-information-uncertainty": {
+     "ridge": 324.0260592266309,
+     "hgb": 323.6259362610817
+    }
+   }
+  }
+ },
+ "taskB": {
+  "heuristic_auc": 0.6499002590616998,
+  "constant_auc": 0.5,
+  "heuristic_recall_at_1pct_fpr": {
+   "time_spike": 0.25742574257425743,
+   "phase_slip": 0.025423728813559324,
+   "energy_stuck": 0.03076923076923077,
+   "freq_glitch": 0.0
+  },
+  "sets": {
+   "full(7)": {
+    "logreg": {
+     "auc": 0.647819243872856,
+     "recall_at_1pct_fpr": {
+      "time_spike": 0.0297029702970297,
+      "phase_slip": 0.1016949152542373,
+      "energy_stuck": 1.0,
+      "freq_glitch": 0.0390625
+     }
+    },
+    "hgb": {
+     "auc": 0.9871773238693761,
+     "recall_at_1pct_fpr": {
+      "time_spike": 0.7722772277227723,
+      "phase_slip": 0.864406779661017,
+      "energy_stuck": 1.0,
+      "freq_glitch": 0.78125
+     }
+    }
+   },
+   "reduced(t,f,phi)": {
+    "logreg": {
+     "auc": 0.5391908036706663,
+     "recall_at_1pct_fpr": {
+      "time_spike": 0.0891089108910891,
+      "phase_slip": 0.5338983050847458,
+      "energy_stuck": 0.007692307692307693,
+      "freq_glitch": 0.0234375
+     }
+    },
+    "hgb": {
+     "auc": 0.8325617995816398,
+     "recall_at_1pct_fpr": {
+      "time_spike": 0.5346534653465347,
+      "phase_slip": 0.7627118644067796,
+      "energy_stuck": 0.007692307692307693,
+      "freq_glitch": 0.5234375
+     }
+    }
+   },
+   "-time": {
+    "logreg": {
+     "auc": 0.6435455236111791,
+     "recall_at_1pct_fpr": {
+      "time_spike": 0.0,
+      "phase_slip": 0.1271186440677966,
+      "energy_stuck": 1.0,
+      "freq_glitch": 0.046875
+     }
+    },
+    "hgb": {
+     "auc": 0.8736458938635903,
+     "recall_at_1pct_fpr": {
+      "time_spike": 0.0,
+      "phase_slip": 0.788135593220339,
+      "energy_stuck": 1.0,
+      "freq_glitch": 0.3984375
+     }
+    }
+   },
+   "-frequency": {
+    "logreg": {
+     "auc": 0.6358014836659562,
+     "recall_at_1pct_fpr": {
+      "time_spike": 0.0297029702970297,
+      "phase_slip": 0.01694915254237288,
+      "energy_stuck": 1.0,
+      "freq_glitch": 0.015625
+     }
+    },
+    "hgb": {
+     "auc": 0.8419886753766949,
+     "recall_at_1pct_fpr": {
+      "time_spike": 0.0891089108910891,
+      "phase_slip": 0.788135593220339,
+      "energy_stuck": 1.0,
+      "freq_glitch": 0.0
+     }
+    }
+   },
+   "-phase": {
+    "logreg": {
+     "auc": 0.6396002767912432,
+     "recall_at_1pct_fpr": {
+      "time_spike": 0.039603960396039604,
+      "phase_slip": 0.0,
+      "energy_stuck": 1.0,
+      "freq_glitch": 0.0390625
+     }
+    },
+    "hgb": {
+     "auc": 0.8592666012572199,
+     "recall_at_1pct_fpr": {
+      "time_spike": 0.7227722772277227,
+      "phase_slip": 0.00847457627118644,
+      "energy_stuck": 1.0,
+      "freq_glitch": 0.7734375
+     }
+    }
+   },
+   "-power": {
+    "logreg": {
+     "auc": 0.6336515648216264,
+     "recall_at_1pct_fpr": {
+      "time_spike": 0.0297029702970297,
+      "phase_slip": 0.15254237288135594,
+      "energy_stuck": 0.38461538461538464,
+      "freq_glitch": 0.046875
+     }
+    },
+    "hgb": {
+     "auc": 0.9862550132311955,
+     "recall_at_1pct_fpr": {
+      "time_spike": 0.7524752475247525,
+      "phase_slip": 0.8559322033898306,
+      "energy_stuck": 1.0,
+      "freq_glitch": 0.8125
+     }
+    }
+   },
+   "-energy": {
+    "logreg": {
+     "auc": 0.5383467561754567,
+     "recall_at_1pct_fpr": {
+      "time_spike": 0.15841584158415842,
+      "phase_slip": 0.5084745762711864,
+      "energy_stuck": 0.023076923076923078,
+      "freq_glitch": 0.09375
+     }
+    },
+    "hgb": {
+     "auc": 0.8253548159421131,
+     "recall_at_1pct_fpr": {
+      "time_spike": 0.0,
+      "phase_slip": 0.7711864406779662,
+      "energy_stuck": 0.015384615384615385,
+      "freq_glitch": 0.4765625
+     }
+    }
+   },
+   "-information": {
+    "logreg": {
+     "auc": 0.6470165563985334,
+     "recall_at_1pct_fpr": {
+      "time_spike": 0.039603960396039604,
+      "phase_slip": 0.11864406779661017,
+      "energy_stuck": 1.0,
+      "freq_glitch": 0.0234375
+     }
+    },
+    "hgb": {
+     "auc": 0.9890227473875219,
+     "recall_at_1pct_fpr": {
+      "time_spike": 0.7524752475247525,
+      "phase_slip": 0.8559322033898306,
+      "energy_stuck": 1.0,
+      "freq_glitch": 0.765625
+     }
+    }
+   },
+   "-uncertainty": {
+    "logreg": {
+     "auc": 0.6456744950311373,
+     "recall_at_1pct_fpr": {
+      "time_spike": 0.039603960396039604,
+      "phase_slip": 0.09322033898305085,
+      "energy_stuck": 1.0,
+      "freq_glitch": 0.0234375
+     }
+    },
+    "hgb": {
+     "auc": 0.9869603620356724,
+     "recall_at_1pct_fpr": {
+      "time_spike": 0.801980198019802,
+      "phase_slip": 0.8728813559322034,
+      "energy_stuck": 1.0,
+      "freq_glitch": 0.7734375
+     }
+    }
+   },
+   "reduced+power": {
+    "logreg": {
+     "auc": 0.536778908314728,
+     "recall_at_1pct_fpr": {
+      "time_spike": 0.07920792079207921,
+      "phase_slip": 0.5169491525423728,
+      "energy_stuck": 0.007692307692307693,
+      "freq_glitch": 0.03125
+     }
+    },
+    "hgb": {
+     "auc": 0.8271069565683234,
+     "recall_at_1pct_fpr": {
+      "time_spike": 0.5346534653465347,
+      "phase_slip": 0.7203389830508474,
+      "energy_stuck": 0.015384615384615385,
+      "freq_glitch": 0.515625
+     }
+    }
+   },
+   "reduced+energy": {
+    "logreg": {
+     "auc": 0.6351325031557071,
+     "recall_at_1pct_fpr": {
+      "time_spike": 0.039603960396039604,
+      "phase_slip": 0.1271186440677966,
+      "energy_stuck": 0.3923076923076923,
+      "freq_glitch": 0.0234375
+     }
+    },
+    "hgb": {
+     "auc": 0.9822391245652408,
+     "recall_at_1pct_fpr": {
+      "time_spike": 0.5148514851485149,
+      "phase_slip": 0.7542372881355932,
+      "energy_stuck": 1.0,
+      "freq_glitch": 0.578125
+     }
+    }
+   },
+   "reduced+information": {
+    "logreg": {
+     "auc": 0.5411454212094722,
+     "recall_at_1pct_fpr": {
+      "time_spike": 0.16831683168316833,
+      "phase_slip": 0.5338983050847458,
+      "energy_stuck": 0.015384615384615385,
+      "freq_glitch": 0.0859375
+     }
+    },
+    "hgb": {
+     "auc": 0.8430726377344406,
+     "recall_at_1pct_fpr": {
+      "time_spike": 0.7920792079207921,
+      "phase_slip": 0.847457627118644,
+      "energy_stuck": 0.015384615384615385,
+      "freq_glitch": 0.796875
+     }
+    }
+   },
+   "reduced+uncertainty": {
+    "logreg": {
+     "auc": 0.5410192909733627,
+     "recall_at_1pct_fpr": {
+      "time_spike": 0.26732673267326734,
+      "phase_slip": 0.5169491525423728,
+      "energy_stuck": 0.015384615384615385,
+      "freq_glitch": 0.1640625
+     }
+    },
+    "hgb": {
+     "auc": 0.8237128052853114,
+     "recall_at_1pct_fpr": {
+      "time_spike": 0.019801980198019802,
+      "phase_slip": 0.7542372881355932,
+      "energy_stuck": 0.03076923076923077,
+      "freq_glitch": 0.421875
+     }
+    }
+   },
+   "-power-energy": {
+    "logreg": {
+     "auc": 0.5401598226082966,
+     "recall_at_1pct_fpr": {
+      "time_spike": 0.16831683168316833,
+      "phase_slip": 0.5084745762711864,
+      "energy_stuck": 0.023076923076923078,
+      "freq_glitch": 0.1015625
+     }
+    },
+    "hgb": {
+     "auc": 0.8296338844823531,
+     "recall_at_1pct_fpr": {
+      "time_spike": 0.009900990099009901,
+      "phase_slip": 0.788135593220339,
+      "energy_stuck": 0.015384615384615385,
+      "freq_glitch": 0.4921875
+     }
+    }
+   },
+   "-information-uncertainty": {
+    "logreg": {
+     "auc": 0.6443754873061729,
+     "recall_at_1pct_fpr": {
+      "time_spike": 0.039603960396039604,
+      "phase_slip": 0.0847457627118644,
+      "energy_stuck": 1.0,
+      "freq_glitch": 0.0234375
+     }
+    },
+    "hgb": {
+     "auc": 0.982725728776493,
+     "recall_at_1pct_fpr": {
+      "time_spike": 0.504950495049505,
+      "phase_slip": 0.7627118644067796,
+      "energy_stuck": 1.0,
+      "freq_glitch": 0.5546875
+     }
+    }
+   }
+  }
+ },
+ "mi": {
+  "taskA": {
+   "units": "nats (max over the term's features)",
+   "target_raw": {
+    "time": 0.44618006907944174,
+    "frequency": 1.9825242357032948,
+    "phase": 0.9419791992038764,
+    "power": 0.48854693935714355,
+    "energy": 1.160349552653141,
+    "information": 0.2092724715417127,
+    "uncertainty": 0.3413336456817868
+   },
+   "target_resid_vs_persistence": {
+    "time": 0.06451005644603836,
+    "frequency": 0.1784091993840029,
+    "phase": 0.06820814535893138,
+    "power": 0.23608619639438277,
+    "energy": 0.2098352015249354,
+    "information": 0.16305778505921875,
+    "uncertainty": 0.11293876714976037
+   },
+   "conditional_on_reduced_model": {
+    "time": 0.06771411969215002,
+    "frequency": 0.10877570257949376,
+    "phase": 0.06912352656098086,
+    "power": 0.3369798299131519,
+    "energy": 0.322434570904349,
+    "information": 0.12674865544010228,
+    "uncertainty": 0.09991944424753463
+   },
+   "null_floor_permuted": {
+    "time": 0.003460629134277582,
+    "frequency": 0.0069052754159617535,
+    "phase": 0.0,
+    "power": 0.0033275063035524965,
+    "energy": 0.0028081399343236058,
+    "information": 0.0009116028569815526,
+    "uncertainty": 0.008673432326516739
+   },
+   "per_feature": {
+    "time_d": 0.06771411969215002,
+    "frequency": 0.10877570257949376,
+    "frequency_d": 0.028310871373935953,
+    "phase_sin": 0.007318431533580139,
+    "phase_cos": 0.007579482661117964,
+    "phase_d": 0.06912352656098086,
+    "power": 0.3369798299131519,
+    "power_d": 0.0,
+    "energy_d": 0.322434570904349,
+    "energy_300": 0.13586101145996743,
+    "information": 0.12674865544010228,
+    "information_d": 0.01301832501429967,
+    "uncertainty": 0.09991944424753463,
+    "uncertainty_d": 0.06024182439020098
+   }
+  },
+  "taskA_control_no_thermal": {
+   "units": "nats (max over the term's features)",
+   "target_raw": {
+    "time": 0.3076053874226341,
+    "frequency": 1.5623426491572543,
+    "phase": 0.701786508081681,
+    "power": 0.6939231970909852,
+    "energy": 1.0408793299449348,
+    "information": 0.13614551779735695,
+    "uncertainty": 0.22527538230907496
+   },
+   "target_resid_vs_persistence": {
+    "time": 0.08805259764824758,
+    "frequency": 1.828389209789389,
+    "phase": 0.06307819812052529,
+    "power": 0.015277890394048477,
+    "energy": 0.03401609562278818,
+    "information": 0.4271157501706666,
+    "uncertainty": 0.2827432224618267
+   },
+   "conditional_on_reduced_model": {
+    "time": 0.1516046265954305,
+    "frequency": 0.40261307092078624,
+    "phase": 0.14177960992021799,
+    "power": 0.032375402685886456,
+    "energy": 0.04550050808983741,
+    "information": 0.32996042630316413,
+    "uncertainty": 0.2199779333488472
+   },
+   "null_floor_permuted": {
+    "time": 0.0,
+    "frequency": 0.004661332099145987,
+    "phase": 0.02003553374151945,
+    "power": 0.013192591230611228,
+    "energy": 0.009233118921784467,
+    "information": 0.0,
+    "uncertainty": 0.0013988695253512873
+   },
+   "per_feature": {
+    "time_d": 0.1516046265954305,
+    "frequency": 0.40261307092078624,
+    "frequency_d": 0.12171270481815277,
+    "phase_sin": 0.0,
+    "phase_cos": 0.0,
+    "phase_d": 0.14177960992021799,
+    "power": 0.032375402685886456,
+    "power_d": 0.0022628152120853784,
+    "energy_d": 0.028883810572327917,
+    "energy_300": 0.04550050808983741,
+    "information": 0.32996042630316413,
+    "information_d": 0.007775850795751715,
+    "uncertainty": 0.2199779333488472,
+    "uncertainty_d": 0.18764739417357745
+   }
+  },
+  "taskB": {
+   "time": 0.00449898190640452,
+   "frequency": 0.007166603147156669,
+   "phase": 0.006669075845072925,
+   "power": 0.0002634142795179262,
+   "energy": 0.024990861339605708,
+   "information": 3.163051127463845e-06,
+   "uncertainty": 0.0
+  }
+ },
+ "selfcal": {
+  "K=3,pn=0.05": {
+   "rmse": 0.10963898618482468,
+   "median_abs": 0.0072393723873795945,
+   "ambiguity_fail_rate": 0.1,
+   "baseline_rmse": 0.05
+  },
+  "K=3,pn=0.2": {
+   "rmse": 0.3698943235804875,
+   "median_abs": 0.025077056803059328,
+   "ambiguity_fail_rate": 0.31666666666666665,
+   "baseline_rmse": 0.05
+  },
+  "K=3,pn=0.5": {
+   "rmse": 0.47750016863457095,
+   "median_abs": 0.09425478760677797,
+   "ambiguity_fail_rate": 0.7166666666666667,
+   "baseline_rmse": 0.05
+  },
+  "K=3,pn=1.0": {
+   "rmse": 0.7006301700190548,
+   "median_abs": 0.4607594042117502,
+   "ambiguity_fail_rate": 0.8833333333333333,
+   "baseline_rmse": 0.05
+  },
+  "K=5,pn=0.05": {
+   "rmse": 0.007208431386540422,
+   "median_abs": 0.004029772303451695,
+   "ambiguity_fail_rate": 0.0,
+   "baseline_rmse": 0.05
+  },
+  "K=5,pn=0.2": {
+   "rmse": 0.023190397871862,
+   "median_abs": 0.01992258304091432,
+   "ambiguity_fail_rate": 0.016666666666666666,
+   "baseline_rmse": 0.05
+  },
+  "K=5,pn=0.5": {
+   "rmse": 0.2501463611640678,
+   "median_abs": 0.04988979412396444,
+   "ambiguity_fail_rate": 0.5,
+   "baseline_rmse": 0.05
+  },
+  "K=5,pn=1.0": {
+   "rmse": 0.5413736499644359,
+   "median_abs": 0.12522823855141146,
+   "ambiguity_fail_rate": 0.7666666666666667,
+   "baseline_rmse": 0.05
+  },
+  "K=8,pn=0.05": {
+   "rmse": 0.005172576281510916,
+   "median_abs": 0.004008188311959426,
+   "ambiguity_fail_rate": 0.0,
+   "baseline_rmse": 0.05
+  },
+  "K=8,pn=0.2": {
+   "rmse": 0.018921990696073865,
+   "median_abs": 0.01114102197663222,
+   "ambiguity_fail_rate": 0.016666666666666666,
+   "baseline_rmse": 0.05
+  },
+  "K=8,pn=0.5": {
+   "rmse": 0.0891091718788521,
+   "median_abs": 0.028887850483775457,
+   "ambiguity_fail_rate": 0.3,
+   "baseline_rmse": 0.05
+  },
+  "K=8,pn=1.0": {
+   "rmse": 0.44092125941069066,
+   "median_abs": 0.10549645790341461,
+   "ambiguity_fail_rate": 0.6666666666666666,
+   "baseline_rmse": 0.05
+  },
+  "K=16,pn=0.05": {
+   "rmse": 0.0034961736468160976,
+   "median_abs": 0.0020957641919989167,
+   "ambiguity_fail_rate": 0.0,
+   "baseline_rmse": 0.05
+  },
+  "K=16,pn=0.2": {
+   "rmse": 0.011855363453898345,
+   "median_abs": 0.008459610968692077,
+   "ambiguity_fail_rate": 0.0,
+   "baseline_rmse": 0.05
+  },
+  "K=16,pn=0.5": {
+   "rmse": 0.03654493922177953,
+   "median_abs": 0.018997491207410677,
+   "ambiguity_fail_rate": 0.13333333333333333,
+   "baseline_rmse": 0.05
+  },
+  "K=16,pn=1.0": {
+   "rmse": 0.10334108899652815,
+   "median_abs": 0.03602807770592531,
+   "ambiguity_fail_rate": 0.3,
+   "baseline_rmse": 0.05
+  },
+  "K=32,pn=0.05": {
+   "rmse": 0.0019342965011075134,
+   "median_abs": 0.0012465243605072063,
+   "ambiguity_fail_rate": 0.0,
+   "baseline_rmse": 0.05
+  },
+  "K=32,pn=0.2": {
+   "rmse": 0.00849643318378193,
+   "median_abs": 0.0051062003347515095,
+   "ambiguity_fail_rate": 0.0,
+   "baseline_rmse": 0.05
+  },
+  "K=32,pn=0.5": {
+   "rmse": 0.018670315368640954,
+   "median_abs": 0.0143881344950684,
+   "ambiguity_fail_rate": 0.0,
+   "baseline_rmse": 0.05
+  },
+  "K=32,pn=1.0": {
+   "rmse": 0.045661540986932696,
+   "median_abs": 0.02850680307342157,
+   "ambiguity_fail_rate": 0.25,
+   "baseline_rmse": 0.05
+  }
+ },
+ "taskA2_errorbars": {
+  "thermal=1,faults=0.0": {
+   "constant": 1.0604277864764555,
+   "sets": {
+    "reduced(t,f,phi)": 1.0624190625433243,
+    "reduced+information": 1.0877370224600562,
+    "reduced+uncertainty": 1.0835384022812724,
+    "full(7)": 0.9649845392786829
+   },
+   "spearman_term_vs_abs_residual": {
+    "information": -0.16324950828136503,
+    "uncertainty": 0.14368360866497415,
+    "power": 0.18389380279975226,
+    "frequency": 0.194268579532583
+   }
+  },
+  "thermal=0,faults=0.0": {
+   "constant": 1.2322522411235872,
+   "sets": {
+    "reduced(t,f,phi)": 1.504531454837589,
+    "reduced+information": 1.3530767086551698,
+    "reduced+uncertainty": 1.3637237352981124,
+    "full(7)": 1.3040211579969456
+   },
+   "spearman_term_vs_abs_residual": {
+    "information": -0.5317194775678009,
+    "uncertainty": 0.49695919924747095,
+    "power": -0.0077184373241355785,
+    "frequency": -0.07484870506311832
+   }
+  }
+ },
+ "wall_s": 47.482353599974886
+}

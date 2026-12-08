@@ -1,0 +1,732 @@
+{
+ "label_snr": "MEASURED",
+ "hw": {
+  "cpu": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
+  "cores": 16,
+  "python": "3.12.10",
+  "numpy": "2.5.3",
+  "tensorflow": "2.21.0"
+ },
+ "ops": {
+  "dft256": {
+   "desc": "unitary DFT, N=256, out [Re|Im]",
+   "shape": [
+    256,
+    512
+   ],
+   "weights_bytes_int8": 131072,
+   "tflite_bytes": 146632,
+   "matrix_vs_fastalg_db": 269.58350628848245,
+   "snr_tflite_int8_db": 26.391502599784644,
+   "snr_tflite_int8_defaultcal_db": 26.391502599784644,
+   "snr_naive_int8_db": 26.359151581081107,
+   "snr_int8_acc32_no_outq_db": 43.454340652110176,
+   "snr_int16_db": 91.72752631838767
+  },
+  "stft64x32": {
+   "desc": "STFT Hann L=64 hop=32, 7 frames",
+   "shape": [
+    256,
+    896
+   ],
+   "weights_bytes_int8": 229376,
+   "tflite_bytes": 255688,
+   "matrix_vs_fastalg_db": 282.7138303282908,
+   "snr_tflite_int8_db": 32.542728183589716,
+   "snr_tflite_int8_defaultcal_db": 32.6658702310627,
+   "snr_naive_int8_db": 32.51507188174268,
+   "snr_int8_acc32_no_outq_db": 42.31552655754549,
+   "snr_int16_db": 90.61825019602551
+  },
+  "haar_dwt": {
+   "desc": "orthonormal 8-level Haar DWT",
+   "shape": [
+    256,
+    256
+   ],
+   "weights_bytes_int8": 65536,
+   "tflite_bytes": 73928,
+   "matrix_vs_fastalg_db": 316.33383187301865,
+   "snr_tflite_int8_db": 33.74184228188763,
+   "snr_tflite_int8_defaultcal_db": 33.87889268061345,
+   "snr_naive_int8_db": 33.48718854167278,
+   "snr_int8_acc32_no_outq_db": 42.52429491504409,
+   "snr_int16_db": 90.69973335031347
+  },
+  "morlet6": {
+   "desc": "Morlet CWT bank, 6 scales, circular",
+   "shape": [
+    256,
+    3072
+   ],
+   "weights_bytes_int8": 786432,
+   "tflite_bytes": 873672,
+   "matrix_vs_fastalg_db": 304.92760169287277,
+   "snr_tflite_int8_db": 34.372609833247665,
+   "snr_tflite_int8_defaultcal_db": 34.434693111420515,
+   "snr_naive_int8_db": 33.53570437003816,
+   "snr_int8_acc32_no_outq_db": 38.63387862466689,
+   "snr_int16_db": 85.56450074613024
+  },
+  "hilbert": {
+   "desc": "circular Hilbert transform (imag of analytic signal)",
+   "shape": [
+    256,
+    256
+   ],
+   "weights_bytes_int8": 65536,
+   "tflite_bytes": 73928,
+   "matrix_vs_fastalg_db": 306.202594445053,
+   "snr_tflite_int8_db": 34.76917457081064,
+   "snr_tflite_int8_defaultcal_db": 34.839726168359434,
+   "snr_naive_int8_db": 34.783392818763076,
+   "snr_int8_acc32_no_outq_db": 35.6880032297264,
+   "snr_int16_db": 83.10503620912368
+  },
+  "frft_a0.5": {
+   "desc": "discrete fractional Fourier transform, a=0.5 (Candan)",
+   "shape": [
+    256,
+    512
+   ],
+   "weights_bytes_int8": 131072,
+   "tflite_bytes": 146640,
+   "matrix_vs_fastalg_db": null,
+   "snr_tflite_int8_db": 35.7451769822461,
+   "snr_tflite_int8_defaultcal_db": 35.939990845809135,
+   "snr_naive_int8_db": 35.27823734531873,
+   "snr_int8_acc32_no_outq_db": 39.26200727841862,
+   "snr_int16_db": 87.46418302853101
+  },
+  "matched16": {
+   "desc": "16 linear-chirp matched filters, quadrature",
+   "shape": [
+    256,
+    32
+   ],
+   "weights_bytes_int8": 8192,
+   "tflite_bytes": 10320,
+   "matrix_vs_fastalg_db": null,
+   "snr_tflite_int8_db": 33.826928327595745,
+   "snr_tflite_int8_defaultcal_db": 27.30027413628345,
+   "snr_naive_int8_db": 33.81698445509842,
+   "snr_int8_acc32_no_outq_db": 44.105511501720216,
+   "snr_int16_db": 92.39032962580909
+  },
+  "codec_enc64": {
+   "desc": "learned (PCA/KLT) codec encoder 256->64",
+   "shape": [
+    256,
+    64
+   ],
+   "weights_bytes_int8": 16384,
+   "tflite_bytes": 19408,
+   "matrix_vs_fastalg_db": null,
+   "snr_tflite_int8_db": 34.281900205852224,
+   "snr_tflite_int8_defaultcal_db": 34.29054344209491,
+   "snr_naive_int8_db": 34.123729281342584,
+   "snr_int8_acc32_no_outq_db": 45.071110088858035,
+   "snr_int16_db": 93.20500966892098
+  },
+  "codec_dec64": {
+   "desc": "learned codec decoder 64->256",
+   "shape": [
+    64,
+    256
+   ],
+   "weights_bytes_int8": 16384,
+   "tflite_bytes": 24784,
+   "matrix_vs_fastalg_db": null,
+   "snr_tflite_int8_db": 33.507926548972,
+   "snr_tflite_int8_defaultcal_db": 33.578793439289974,
+   "snr_naive_int8_db": 33.00922709228488,
+   "snr_int8_acc32_no_outq_db": 33.54989496697065,
+   "snr_int16_db": 88.44144675552573
+  }
+ },
+ "throughput": {
+  "dft256": {
+   "1": {
+    "B": 1,
+    "baseline": "fast float64 algorithm (numpy/scipy FFT)",
+    "base_sps": 123945.01413084974,
+    "np_f32_matmul_sps": 220200.35417426826,
+    "tflite_int8_1t_sps": 411684.1964787774,
+    "tflite_int8_allt_sps": 10889.623605426239,
+    "msamples_per_s_int8_allt": 2.7877436429891174
+   },
+   "4": {
+    "B": 4,
+    "baseline": "fast float64 algorithm (numpy/scipy FFT)",
+    "base_sps": 331820.975658556,
+    "np_f32_matmul_sps": 728103.7546815377,
+    "tflite_int8_1t_sps": 1032138.670413602,
+    "tflite_int8_allt_sps": 39879.269254896666,
+    "msamples_per_s_int8_allt": 10.209092929253547
+   },
+   "16": {
+    "B": 16,
+    "baseline": "fast float64 algorithm (numpy/scipy FFT)",
+    "base_sps": 647448.5383715414,
+    "np_f32_matmul_sps": 192240.41243018833,
+    "tflite_int8_1t_sps": 2076183.6199785685,
+    "tflite_int8_allt_sps": 130820.52030453796,
+    "msamples_per_s_int8_allt": 33.49005319796172
+   },
+   "64": {
+    "B": 64,
+    "baseline": "fast float64 algorithm (numpy/scipy FFT)",
+    "base_sps": 785963.1166731319,
+    "np_f32_matmul_sps": 339736.6986394886,
+    "tflite_int8_1t_sps": 2907510.4265650352,
+    "tflite_int8_allt_sps": 496035.42168531154,
+    "msamples_per_s_int8_allt": 126.98506795143976
+   },
+   "256": {
+    "B": 256,
+    "baseline": "fast float64 algorithm (numpy/scipy FFT)",
+    "base_sps": 842194.992227074,
+    "np_f32_matmul_sps": 1221825.0848528126,
+    "tflite_int8_1t_sps": 3210602.496146849,
+    "tflite_int8_allt_sps": 2123532.958579025,
+    "msamples_per_s_int8_allt": 543.6244373962304
+   },
+   "1024": {
+    "B": 1024,
+    "baseline": "fast float64 algorithm (numpy/scipy FFT)",
+    "base_sps": 913728.6373377417,
+    "np_f32_matmul_sps": 3298095.3405742794,
+    "tflite_int8_1t_sps": 3262792.111782151,
+    "tflite_int8_allt_sps": 6019920.028546872,
+    "msamples_per_s_int8_allt": 1541.099527307999
+   }
+  },
+  "stft64x32": {
+   "1": {
+    "B": 1,
+    "baseline": "fast float64 algorithm (numpy/scipy FFT)",
+    "base_sps": 18410.976721799627,
+    "np_f32_matmul_sps": 130004.5866581589,
+    "tflite_int8_1t_sps": 299643.6701606379,
+    "tflite_int8_allt_sps": 12945.864014976552,
+    "msamples_per_s_int8_allt": 3.3141411878339975
+   },
+   "4": {
+    "B": 4,
+    "baseline": "fast float64 algorithm (numpy/scipy FFT)",
+    "base_sps": 67288.72301678783,
+    "np_f32_matmul_sps": 474611.43443112355,
+    "tflite_int8_1t_sps": 735998.5278774936,
+    "tflite_int8_allt_sps": 46096.248899485196,
+    "msamples_per_s_int8_allt": 11.80063971826821
+   },
+   "16": {
+    "B": 16,
+    "baseline": "fast float64 algorithm (numpy/scipy FFT)",
+    "base_sps": 163841.04374038364,
+    "np_f32_matmul_sps": 158780.62040440345,
+    "tflite_int8_1t_sps": 1269529.7402628001,
+    "tflite_int8_allt_sps": 163867.07092409738,
+    "msamples_per_s_int8_allt": 41.94997015656893
+   },
+   "64": {
+    "B": 64,
+    "baseline": "fast float64 algorithm (numpy/scipy FFT)",
+    "base_sps": 327921.7186306784,
+    "np_f32_matmul_sps": 453066.53767114464,
+    "tflite_int8_1t_sps": 1580791.4234426299,
+    "tflite_int8_allt_sps": 552250.5417926615,
+    "msamples_per_s_int8_allt": 141.37613869892135
+   },
+   "256": {
+    "B": 256,
+    "baseline": "fast float64 algorithm (numpy/scipy FFT)",
+    "base_sps": 395921.5919946694,
+    "np_f32_matmul_sps": 1501059.0951511462,
+    "tflite_int8_1t_sps": 1874803.0053804135,
+    "tflite_int8_allt_sps": 2017594.5280555694,
+    "msamples_per_s_int8_allt": 516.5041991822258
+   },
+   "1024": {
+    "B": 1024,
+    "baseline": "fast float64 algorithm (numpy/scipy FFT)",
+    "base_sps": 415771.4107096278,
+    "np_f32_matmul_sps": 2903587.8200895856,
+    "tflite_int8_1t_sps": 1994934.7357740775,
+    "tflite_int8_allt_sps": 7638612.239200085,
+    "msamples_per_s_int8_allt": 1955.484733235222
+   }
+  },
+  "haar_dwt": {
+   "1": {
+    "B": 1,
+    "baseline": "fast float64 algorithm (numpy/scipy FFT)",
+    "base_sps": 18488.526320064277,
+    "np_f32_matmul_sps": 319434.0373842294,
+    "tflite_int8_1t_sps": 344780.46105276456,
+    "tflite_int8_allt_sps": 15570.944611220099,
+    "msamples_per_s_int8_allt": 3.9861618204723452
+   },
+   "4": {
+    "B": 4,
+    "baseline": "fast float64 algorithm (numpy/scipy FFT)",
+    "base_sps": 54101.328661849744,
+    "np_f32_matmul_sps": 1121968.097268192,
+    "tflite_int8_1t_sps": 1148823.6020438087,
+    "tflite_int8_allt_sps": 51075.66633287598,
+    "msamples_per_s_int8_allt": 13.075370581216252
+   },
+   "16": {
+    "B": 16,
+    "baseline": "fast float64 algorithm (numpy/scipy FFT)",
+    "base_sps": 163700.2002095862,
+    "np_f32_matmul_sps": 408874.13634874974,
+    "tflite_int8_1t_sps": 2546839.2478898186,
+    "tflite_int8_allt_sps": 171274.92357879836,
+    "msamples_per_s_int8_allt": 43.84638043617238
+   },
+   "64": {
+    "B": 64,
+    "baseline": "fast float64 algorithm (numpy/scipy FFT)",
+    "base_sps": 498243.0324095258,
+    "np_f32_matmul_sps": 475975.63876917446,
+    "tflite_int8_1t_sps": 4436919.220474301,
+    "tflite_int8_allt_sps": 576271.0730972085,
+    "msamples_per_s_int8_allt": 147.52539471288537
+   },
+   "256": {
+    "B": 256,
+    "baseline": "fast float64 algorithm (numpy/scipy FFT)",
+    "base_sps": 823426.8348383367,
+    "np_f32_matmul_sps": 1807373.7607666466,
+    "tflite_int8_1t_sps": 6672137.017817563,
+    "tflite_int8_allt_sps": 2078366.677877835,
+    "msamples_per_s_int8_allt": 532.0618695367258
+   },
+   "1024": {
+    "B": 1024,
+    "baseline": "fast float64 algorithm (numpy/scipy FFT)",
+    "base_sps": 933174.2204030507,
+    "np_f32_matmul_sps": 5696419.689760523,
+    "tflite_int8_1t_sps": 6834510.673674169,
+    "tflite_int8_allt_sps": 15719423.972455716,
+    "msamples_per_s_int8_allt": 4024.172536948663
+   }
+  },
+  "morlet6": {
+   "1": {
+    "B": 1,
+    "baseline": "fast float64 algorithm (numpy/scipy FFT)",
+    "base_sps": 3998.533868440233,
+    "np_f32_matmul_sps": 8978.725023881425,
+    "tflite_int8_1t_sps": 144472.8517310688,
+    "tflite_int8_allt_sps": 10418.43723706916,
+    "msamples_per_s_int8_allt": 2.667119932689705
+   },
+   "4": {
+    "B": 4,
+    "baseline": "fast float64 algorithm (numpy/scipy FFT)",
+    "base_sps": 12338.736957300209,
+    "np_f32_matmul_sps": 35378.93049184005,
+    "tflite_int8_1t_sps": 283684.7283900902,
+    "tflite_int8_allt_sps": 39814.439176436215,
+    "msamples_per_s_int8_allt": 10.19249642916767
+   },
+   "16": {
+    "B": 16,
+    "baseline": "fast float64 algorithm (numpy/scipy FFT)",
+    "base_sps": 33754.398171668196,
+    "np_f32_matmul_sps": 109015.56312444332,
+    "tflite_int8_1t_sps": 403061.3574518965,
+    "tflite_int8_allt_sps": 131941.2712614315,
+    "msamples_per_s_int8_allt": 33.77696544292647
+   },
+   "64": {
+    "B": 64,
+    "baseline": "fast float64 algorithm (numpy/scipy FFT)",
+    "base_sps": 51318.24397397082,
+    "np_f32_matmul_sps": 354141.640458192,
+    "tflite_int8_1t_sps": 492799.57381626876,
+    "tflite_int8_allt_sps": 496950.7116975807,
+    "msamples_per_s_int8_allt": 127.21938219458066
+   },
+   "256": {
+    "B": 256,
+    "baseline": "fast float64 algorithm (numpy/scipy FFT)",
+    "base_sps": 69421.89220348737,
+    "np_f32_matmul_sps": 573317.2965538307,
+    "tflite_int8_1t_sps": 511768.6807014295,
+    "tflite_int8_allt_sps": 1549038.8811334828,
+    "msamples_per_s_int8_allt": 396.5539535701716
+   },
+   "1024": {
+    "B": 1024,
+    "baseline": "fast float64 algorithm (numpy/scipy FFT)",
+    "base_sps": 50496.67598328715,
+    "np_f32_matmul_sps": 350033.6896783196,
+    "tflite_int8_1t_sps": 559771.7396541645,
+    "tflite_int8_allt_sps": 2835160.506322977,
+    "msamples_per_s_int8_allt": 725.8010896186821
+   }
+  },
+  "hilbert": {
+   "1": {
+    "B": 1,
+    "baseline": "fast float64 algorithm (numpy/scipy FFT)",
+    "base_sps": 47543.1167831016,
+    "np_f32_matmul_sps": 319573.39587930066,
+    "tflite_int8_1t_sps": 450233.0338046602,
+    "tflite_int8_allt_sps": 15440.665394557429,
+    "msamples_per_s_int8_allt": 3.952810341006702
+   },
+   "4": {
+    "B": 4,
+    "baseline": "fast float64 algorithm (numpy/scipy FFT)",
+    "base_sps": 159754.03590310065,
+    "np_f32_matmul_sps": 1291647.3053995203,
+    "tflite_int8_1t_sps": 1273005.695043407,
+    "tflite_int8_allt_sps": 53175.007712894694,
+    "msamples_per_s_int8_allt": 13.612801974501041
+   },
+   "16": {
+    "B": 16,
+    "baseline": "fast float64 algorithm (numpy/scipy FFT)",
+    "base_sps": 281730.69231321046,
+    "np_f32_matmul_sps": 551561.1988089491,
+    "tflite_int8_1t_sps": 3225446.028433988,
+    "tflite_int8_allt_sps": 189816.42846789845,
+    "msamples_per_s_int8_allt": 48.593005687782004
+   },
+   "64": {
+    "B": 64,
+    "baseline": "fast float64 algorithm (numpy/scipy FFT)",
+    "base_sps": 594902.5486769056,
+    "np_f32_matmul_sps": 499350.69233040634,
+    "tflite_int8_1t_sps": 5015108.926511892,
+    "tflite_int8_allt_sps": 607734.2168660174,
+    "msamples_per_s_int8_allt": 155.57995951770047
+   },
+   "256": {
+    "B": 256,
+    "baseline": "fast float64 algorithm (numpy/scipy FFT)",
+    "base_sps": 776308.203324613,
+    "np_f32_matmul_sps": 1865382.935582842,
+    "tflite_int8_1t_sps": 5678946.179758156,
+    "tflite_int8_allt_sps": 2109880.7364453143,
+    "msamples_per_s_int8_allt": 540.1294685300004
+   },
+   "1024": {
+    "B": 1024,
+    "baseline": "fast float64 algorithm (numpy/scipy FFT)",
+    "base_sps": 806169.0570790467,
+    "np_f32_matmul_sps": 5559611.805738838,
+    "tflite_int8_1t_sps": 6177711.481781921,
+    "tflite_int8_allt_sps": 12928775.795748496,
+    "msamples_per_s_int8_allt": 3309.766603711615
+   }
+  },
+  "frft_a0.5": {
+   "1": {
+    "B": 1,
+    "baseline": "float64 complex matmul (no fast FrFT in numpy)",
+    "base_sps": 9872.793622635494,
+    "np_f32_matmul_sps": 203394.440793758,
+    "tflite_int8_1t_sps": 325107.9147763648,
+    "tflite_int8_allt_sps": 13179.964861342612,
+    "msamples_per_s_int8_allt": 3.374071004503709
+   },
+   "4": {
+    "B": 4,
+    "baseline": "float64 complex matmul (no fast FrFT in numpy)",
+    "base_sps": 57643.45700355001,
+    "np_f32_matmul_sps": 106825.88342012384,
+    "tflite_int8_1t_sps": 900695.9804187946,
+    "tflite_int8_allt_sps": 46791.85350951493,
+    "msamples_per_s_int8_allt": 11.97871449843582
+   },
+   "16": {
+    "B": 16,
+    "baseline": "float64 complex matmul (no fast FrFT in numpy)",
+    "base_sps": 122840.44524704815,
+    "np_f32_matmul_sps": 262632.98105089314,
+    "tflite_int8_1t_sps": 1926856.256701659,
+    "tflite_int8_allt_sps": 155671.1686324104,
+    "msamples_per_s_int8_allt": 39.85181916989706
+   },
+   "64": {
+    "B": 64,
+    "baseline": "float64 complex matmul (no fast FrFT in numpy)",
+    "base_sps": 331414.38919732894,
+    "np_f32_matmul_sps": 459512.88704986795,
+    "tflite_int8_1t_sps": 2812985.2071967614,
+    "tflite_int8_allt_sps": 571726.6313745369,
+    "msamples_per_s_int8_allt": 146.36201763188146
+   },
+   "256": {
+    "B": 256,
+    "baseline": "float64 complex matmul (no fast FrFT in numpy)",
+    "base_sps": 847300.5084035703,
+    "np_f32_matmul_sps": 1700686.1205924717,
+    "tflite_int8_1t_sps": 3284582.2577265236,
+    "tflite_int8_allt_sps": 1978864.837274789,
+    "msamples_per_s_int8_allt": 506.589398342346
+   },
+   "1024": {
+    "B": 1024,
+    "baseline": "float64 complex matmul (no fast FrFT in numpy)",
+    "base_sps": 1159227.2703802297,
+    "np_f32_matmul_sps": 3353044.411392685,
+    "tflite_int8_1t_sps": 3368190.045517173,
+    "tflite_int8_allt_sps": 7831385.176327819,
+    "msamples_per_s_int8_allt": 2004.8346051399217
+   }
+  },
+  "matched16": {
+   "1": {
+    "B": 1,
+    "baseline": "float64 matmul",
+    "base_sps": 585609.0387434505,
+    "np_f32_matmul_sps": 624400.8382996153,
+    "tflite_int8_1t_sps": 565563.6497775111,
+    "tflite_int8_allt_sps": 16863.945741300126,
+    "msamples_per_s_int8_allt": 4.3171701097728326
+   },
+   "4": {
+    "B": 4,
+    "baseline": "float64 matmul",
+    "base_sps": 2519009.9761917978,
+    "np_f32_matmul_sps": 2410930.1164900134,
+    "tflite_int8_1t_sps": 2061720.9625933429,
+    "tflite_int8_allt_sps": 66613.22147751614,
+    "msamples_per_s_int8_allt": 17.05298469824413
+   },
+   "16": {
+    "B": 16,
+    "baseline": "float64 matmul",
+    "base_sps": 5118145.724366858,
+    "np_f32_matmul_sps": 6279728.059324124,
+    "tflite_int8_1t_sps": 6812448.207275526,
+    "tflite_int8_allt_sps": 251283.50327580157,
+    "msamples_per_s_int8_allt": 64.3285768386052
+   },
+   "64": {
+    "B": 64,
+    "baseline": "float64 matmul",
+    "base_sps": 6965291.550996205,
+    "np_f32_matmul_sps": 11229043.253137391,
+    "tflite_int8_1t_sps": 18541041.251964394,
+    "tflite_int8_allt_sps": 850617.3868132626,
+    "msamples_per_s_int8_allt": 217.75805102419523
+   },
+   "256": {
+    "B": 256,
+    "baseline": "float64 matmul",
+    "base_sps": 3484395.4313352495,
+    "np_f32_matmul_sps": 3737418.110353523,
+    "tflite_int8_1t_sps": 32725360.080311302,
+    "tflite_int8_allt_sps": 2605327.930627652,
+    "msamples_per_s_int8_allt": 666.9639502406789
+   },
+   "1024": {
+    "B": 1024,
+    "baseline": "float64 matmul",
+    "base_sps": 7384011.695714969,
+    "np_f32_matmul_sps": 8386261.00508506,
+    "tflite_int8_1t_sps": 41051550.24440384,
+    "tflite_int8_allt_sps": 8908298.11179109,
+    "msamples_per_s_int8_allt": 2280.5243166185187
+   }
+  },
+  "codec_enc64": {
+   "1": {
+    "B": 1,
+    "baseline": "float64 matmul",
+    "base_sps": 61417.092987928016,
+    "np_f32_matmul_sps": 680086.3985907112,
+    "tflite_int8_1t_sps": 445021.029621626,
+    "tflite_int8_allt_sps": 16436.52641059719,
+    "msamples_per_s_int8_allt": 4.207750761112881
+   },
+   "4": {
+    "B": 4,
+    "baseline": "float64 matmul",
+    "base_sps": 577035.7682825767,
+    "np_f32_matmul_sps": 2376848.5792310424,
+    "tflite_int8_1t_sps": 1901519.9982290715,
+    "tflite_int8_allt_sps": 63913.90691709787,
+    "msamples_per_s_int8_allt": 16.361960170777053
+   },
+   "16": {
+    "B": 16,
+    "baseline": "float64 matmul",
+    "base_sps": 1466447.466133068,
+    "np_f32_matmul_sps": 4948873.6769969305,
+    "tflite_int8_1t_sps": 5922330.868148496,
+    "tflite_int8_allt_sps": 228428.67997280046,
+    "msamples_per_s_int8_allt": 58.477742073036914
+   },
+   "64": {
+    "B": 64,
+    "baseline": "float64 matmul",
+    "base_sps": 1247580.8143020975,
+    "np_f32_matmul_sps": 1625998.4809640609,
+    "tflite_int8_1t_sps": 13381457.464579253,
+    "tflite_int8_allt_sps": 741450.2784323146,
+    "msamples_per_s_int8_allt": 189.81127127867254
+   },
+   "256": {
+    "B": 256,
+    "baseline": "float64 matmul",
+    "base_sps": 1844381.6341363767,
+    "np_f32_matmul_sps": 2233967.0951442113,
+    "tflite_int8_1t_sps": 20124087.64636583,
+    "tflite_int8_allt_sps": 2313386.5188155314,
+    "msamples_per_s_int8_allt": 592.226948816776
+   },
+   "1024": {
+    "B": 1024,
+    "baseline": "float64 matmul",
+    "base_sps": 5619961.7498081345,
+    "np_f32_matmul_sps": 7908078.817312249,
+    "tflite_int8_1t_sps": 25287523.331945214,
+    "tflite_int8_allt_sps": 8074261.835814086,
+    "msamples_per_s_int8_allt": 2067.011029968406
+   }
+  }
+ },
+ "notes": [],
+ "codec": {
+  "k": 64,
+  "ratio": 4.0,
+  "band": [
+   0.18,
+   0.32
+  ],
+  "snr_pca_float64_db": 10.319270974867782,
+  "snr_pca_int8_db": 10.298552147672622,
+  "snr_dft_lowpass_db": 0.016962823447673362,
+  "snr_dft_bestfixedmask_db": 10.4970504457543,
+  "snr_decimate_interp_db": -2.6154171154262214,
+  "snr_topk_fourier_adaptive_db": 18.330861000447566
+ },
+ "matched_detection": {
+  "-15": {
+   "float64": 0.65966796875,
+   "tflite_int8": 0.6591796875,
+   "naive_int8": 0.65966796875,
+   "chance": 0.0625
+  },
+  "-10": {
+   "float64": 0.9873046875,
+   "tflite_int8": 0.9873046875,
+   "naive_int8": 0.9873046875,
+   "chance": 0.0625
+  },
+  "-5": {
+   "float64": 1.0,
+   "tflite_int8": 1.0,
+   "naive_int8": 1.0,
+   "chance": 0.0625
+  },
+  "0": {
+   "float64": 1.0,
+   "tflite_int8": 1.0,
+   "naive_int8": 1.0,
+   "chance": 0.0625
+  }
+ },
+ "coral": {
+  "attached": false,
+  "reason": "No Edge TPU USB device (VID 1A6E / 18D1:9302) enumerated on this PC (Get-PnpDevice, 2026-10-10)",
+  "compiler": "edgetpu_compiler is Linux-only; WSL is not installed on this PC, so models were NOT compiled for Edge TPU",
+  "runtime": "pycoral/tflite_runtime wheels exist only for Python <=3.9 on Windows; not installed",
+  "throughput": "NOT MEASURED"
+ },
+ "gpu": {
+  "throughput": "NOT MEASURED",
+  "reason": "gpuq daemon DOWN (gpuq status, 2026-10-10); task rules forbid GPU work outside gpuq"
+ },
+ "coral_bound": {
+  "dft256": {
+   "bytes_per_signal": 768,
+   "coral_usb2_ceiling_sps": 78125.0,
+   "coral_compute_ceiling_sps": 15258789.0625,
+   "coral_ceiling_sps": 78125.0,
+   "cpu_int8_best_sps": 6019920.028546872,
+   "cpu_fastalg_best_sps": 913728.6373377417,
+   "coral_can_beat_cpu_int8": false,
+   "coral_can_beat_cpu_fastalg": false
+  },
+  "stft64x32": {
+   "bytes_per_signal": 1152,
+   "coral_usb2_ceiling_sps": 52083.333333333336,
+   "coral_compute_ceiling_sps": 8719308.035714285,
+   "coral_ceiling_sps": 52083.333333333336,
+   "cpu_int8_best_sps": 7638612.239200085,
+   "cpu_fastalg_best_sps": 415771.4107096278,
+   "coral_can_beat_cpu_int8": false,
+   "coral_can_beat_cpu_fastalg": false
+  },
+  "haar_dwt": {
+   "bytes_per_signal": 512,
+   "coral_usb2_ceiling_sps": 117187.5,
+   "coral_compute_ceiling_sps": 30517578.125,
+   "coral_ceiling_sps": 117187.5,
+   "cpu_int8_best_sps": 15719423.972455716,
+   "cpu_fastalg_best_sps": 933174.2204030507,
+   "coral_can_beat_cpu_int8": false,
+   "coral_can_beat_cpu_fastalg": false
+  },
+  "morlet6": {
+   "bytes_per_signal": 3328,
+   "coral_usb2_ceiling_sps": 18028.846153846152,
+   "coral_compute_ceiling_sps": 2543131.5104166665,
+   "coral_ceiling_sps": 18028.846153846152,
+   "cpu_int8_best_sps": 2835160.506322977,
+   "cpu_fastalg_best_sps": 69421.89220348737,
+   "coral_can_beat_cpu_int8": false,
+   "coral_can_beat_cpu_fastalg": false
+  },
+  "hilbert": {
+   "bytes_per_signal": 512,
+   "coral_usb2_ceiling_sps": 117187.5,
+   "coral_compute_ceiling_sps": 30517578.125,
+   "coral_ceiling_sps": 117187.5,
+   "cpu_int8_best_sps": 12928775.795748496,
+   "cpu_fastalg_best_sps": 806169.0570790467,
+   "coral_can_beat_cpu_int8": false,
+   "coral_can_beat_cpu_fastalg": false
+  },
+  "frft_a0.5": {
+   "bytes_per_signal": 768,
+   "coral_usb2_ceiling_sps": 78125.0,
+   "coral_compute_ceiling_sps": 15258789.0625,
+   "coral_ceiling_sps": 78125.0,
+   "cpu_int8_best_sps": 7831385.176327819,
+   "cpu_fastalg_best_sps": 1159227.2703802297,
+   "coral_can_beat_cpu_int8": false,
+   "coral_can_beat_cpu_fastalg": false
+  },
+  "matched16": {
+   "bytes_per_signal": 288,
+   "coral_usb2_ceiling_sps": 208333.33333333334,
+   "coral_compute_ceiling_sps": 244140625.0,
+   "coral_ceiling_sps": 208333.33333333334,
+   "cpu_int8_best_sps": 41051550.24440384,
+   "cpu_fastalg_best_sps": 7384011.695714969,
+   "coral_can_beat_cpu_int8": false,
+   "coral_can_beat_cpu_fastalg": false
+  },
+  "codec_enc64": {
+   "bytes_per_signal": 320,
+   "coral_usb2_ceiling_sps": 187500.0,
+   "coral_compute_ceiling_sps": 122070312.5,
+   "coral_ceiling_sps": 187500.0,
+   "cpu_int8_best_sps": 25287523.331945214,
+   "cpu_fastalg_best_sps": 5619961.7498081345,
+   "coral_can_beat_cpu_int8": false,
+   "coral_can_beat_cpu_fastalg": false
+  }
+ },
+ "wall_s": 159.84794329991564
+}
