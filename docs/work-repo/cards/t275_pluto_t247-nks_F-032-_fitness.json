@@ -1,0 +1,14 @@
+{
+  "request_id": "t275:pluto:t247-nks:F-032->fitness",
+  "goal": "Apply pluto:t247-nks:F-032 (coral-dsp) to fitness via calibration, low-pass/bandwidth; score 0.9; risks: no CI, not replicated",
+  "acceptance": [
+    "artifact path + commit recorded in ledgers/requests.jsonl",
+    "proof JSONL line with tokens/cost",
+    "baseline comparison where a metric exists"
+  ],
+  "budget_usd": 0.0,
+  "branch": "t275_pluto_t247-nks_f-032-_fitness-work",
+  "owner": "claude-code",
+  "category": "revenue",
+  "score": 1011.0
+}

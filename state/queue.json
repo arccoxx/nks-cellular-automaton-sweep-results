@@ -1,0 +1,293 @@
+{
+ "ts": "2026-10-18T04:32:23-04:00",
+ "doc": "projects/beliefs/BELIEF-REVISION.md",
+ "fingerprint": "750bf94d8efa344e4b85e1e748320e6a052c7ea4aa12555f43136f064a8a90db",
+ "weighting": "A4 NOT MET (projects/beliefs/checks/A4.json: within lane-hour lag-1 r1 pooled 0.119 p=0.0005): rows of one prop in one lane-hour weighted to n_eff = n(1-r1)/(1+r1), r1 per lane {'dives': 0.17105, 'nks_gpu': 0.0275}",
+ "n_evidence": 125,
+ "top": [
+  {
+   "id": "A3",
+   "kind": "question",
+   "answers": [
+    "A3"
+   ],
+   "eig_bits": 0.4484,
+   "cost_h": 0.1,
+   "claim": "At fixed W and T, ECA wall time is rule-agnostic (max/min over 256 rules <= 1.1) for the bitslice and LUT backends.",
+   "p": 0.173913,
+   "voi_per_h": 4.484
+  },
+  {
+   "id": "A2",
+   "kind": "question",
+   "answers": [
+    "A2"
+   ],
+   "eig_bits": 0.3195,
+   "cost_h": 0.2,
+   "claim": "Rules in one of the 88 ECA equivalence classes time within 5% of each other on every backend, so sweeps can run 88 rules, not 256.",
+   "p": 0.109375,
+   "voi_per_h": 1.5975
+  },
+  {
+   "id": "A2b",
+   "kind": "question",
+   "answers": [
+    "A2b"
+   ],
+   "eig_bits": 0.618,
+   "cost_h": 0.4,
+   "claim": "The 88 ECA equivalence classes are tighter in timing than random groupings of equal size: a permutation test gives p < 0.01 on both the LUT and bitslice backends.",
+   "p": 0.3,
+   "voi_per_h": 1.545
+  },
+  {
+   "id": "A3b",
+   "kind": "question",
+   "answers": [
+    "A3b"
+   ],
+   "eig_bits": 0.618,
+   "cost_h": 0.4,
+   "claim": "Rule identity explains ECA timing variance: on both the LUT and bitslice backends, a within-rep permutation test of rule labels gives p < 0.01 and the between-rule variance share exceeds the noise-only share by > 20 percentage points.",
+   "p": 0.3,
+   "voi_per_h": 1.545
+  },
+  {
+   "id": "E4",
+   "kind": "question",
+   "answers": [
+    "E4"
+   ],
+   "eig_bits": 0.618,
+   "cost_h": 0.5,
+   "claim": "Columnar ledgers reproduce the value.py curve (max abs diff <= 1e-9) at >= 10x speed (median of 5).",
+   "p": 0.7,
+   "voi_per_h": 1.236
+  },
+  {
+   "id": "M3",
+   "kind": "combined run",
+   "answers": [
+    "A4",
+    "E4",
+    "R0c",
+    "N6"
+   ],
+   "eig_bits": 0.9427,
+   "cost_h": 1.0,
+   "claim": "load ledgers once as columns: E4 + 0c replay + per-lane noise floor",
+   "skipped_blocked": [],
+   "voi_per_h": 0.9427
+  },
+  {
+   "id": "M1",
+   "kind": "combined run",
+   "answers": [
+    "A1",
+    "A2",
+    "A3",
+    "E2",
+    "K7"
+   ],
+   "eig_bits": 1.4286,
+   "cost_h": 2.0,
+   "claim": "one ECA-256 sweep, W x T x backend grid (plans/MULTI-EXPERIMENT-2026-10-17.md)",
+   "skipped_blocked": [
+    "E1"
+   ],
+   "voi_per_h": 0.7143
+  },
+  {
+   "id": "G1",
+   "kind": "question",
+   "answers": [
+    "G1"
+   ],
+   "eig_bits": 0.2978,
+   "cost_h": 0.5,
+   "claim": "MI(novelty bin; hour) never rises across pluto_rx quantizer stages on the logged rows.",
+   "p": 0.9,
+   "voi_per_h": 0.5956
+  },
+  {
+   "id": "A4",
+   "kind": "question",
+   "answers": [
+    "A4"
+   ],
+   "eig_bits": 0.1618,
+   "cost_h": 0.3,
+   "claim": "value.py v rows within one lane-hour are exchangeable: a permutation test of within-hour order on v gives p > 0.05.",
+   "p": 0.073171,
+   "voi_per_h": 0.5393
+  },
+  {
+   "id": "G5",
+   "kind": "question",
+   "answers": [
+    "G5"
+   ],
+   "eig_bits": 0.531,
+   "cost_h": 1.0,
+   "claim": "Value with lanes co-running exceeds the sum of solo windows (bootstrap 95% CI excludes 0).",
+   "p": 0.5,
+   "voi_per_h": 0.531
+  }
+ ],
+ "blocked": [
+  {
+   "id": "E1",
+   "claim": "The Edge TPU is on the ECA-256 Pareto front: Gcell/J >= 1.0x bitsliced CPU or frees >= 1 GPU-hour/day.",
+   "p": 0.6,
+   "eig_bits": 0.5125,
+   "cost_h": 1.0,
+   "run": "M1",
+   "source": "plans/LANG-LENSES-2026-10-17.md E1",
+   "blocked": "needs eca256_w1024_t8_edgetpu.tflite (edgetpu_compiler is x86-64 Linux only)"
+  },
+  {
+   "id": "E5",
+   "claim": "Pluto DSP throughput falls >= 30% within 2x of the 96 MB L3 working-set boundary.",
+   "p": 0.6,
+   "eig_bits": 0.5125,
+   "cost_h": 1.0,
+   "run": "M2",
+   "source": "plans/LANG-LENSES-2026-10-17.md E5",
+   "blocked": "needs recorded Pluto IQ (receive-only)"
+  },
+  {
+   "id": "E6",
+   "claim": "GHC parListChunk gives >= 6x on 8 cores at chunk >= 16 rules.",
+   "p": 0.5,
+   "eig_bits": 0.531,
+   "cost_h": 2.0,
+   "run": null,
+   "source": "plans/LANG-LENSES-2026-10-17.md E6",
+   "blocked": "needs Aidan's OK to install GHC"
+  }
+ ],
+ "walkbacks": [
+  {
+   "ts": "2026-10-17T22:40:04-04:00",
+   "kind": "belief",
+   "prop": "WE2",
+   "claim": "REBOOT-SPEC E2 is blocked by a missed Mac self-heal (Coral rows flat because the Mac failed to capture).",
+   "prior": null,
+   "evidence": {
+    "id": "verdicts.jsonl:001e093ed8477366#WE2",
+    "ts": "2026-10-14T23:39:34-04:00",
+    "src": "verdicts.jsonl[51]",
+    "says": false,
+    "acc": null
+   },
+   "prev": {
+    "lit": true
+   },
+   "new": {
+    "lit": false
+   },
+   "rule": "AGM revision (Levi: contract the opposite literal, expand; 1 atom changed)",
+   "prev_sha256": "2e14d52bbd824dcc8ab27e6586064c44e2a75ba92c40fa00b31fe124cfdac335",
+   "sha256": "83b2c1c40fd51ef439d70493fdfb289a3e9dd9f7204b02819f0dc370378a0263"
+  },
+  {
+   "ts": "2026-10-17T23:49:19-04:00",
+   "kind": "belief",
+   "prop": "A3",
+   "claim": "At fixed W and T, ECA wall time is rule-agnostic (max/min over 256 rules <= 1.1) for the bitslice and LUT backends.",
+   "prior": 0.8,
+   "evidence": {
+    "id": "verdicts.jsonl:4902effaca1a638c#A3",
+    "ts": "2026-10-17T23:49:19-04:00",
+    "src": "verdicts.jsonl[63]",
+    "says": false,
+    "acc": 0.95
+   },
+   "prev": {
+    "p": 0.8,
+    "lit": true
+   },
+   "new": {
+    "p": 0.173913,
+    "lit": false
+   },
+   "rule": "Bayes conditioning; accepted literal flips: AGM revision (Levi: contract the opposite literal, expand; 1 atom changed)",
+   "prev_sha256": "ef3a2526f75c4541560b5abfa8e3cde4239fdb8688ad351b183d63fc1b9251ed",
+   "sha256": "1a3115233b9334cfef1b6cb578862e1507f37477c46cbb5c76f2c6d95d6fc172"
+  },
+  {
+   "ts": "2026-10-18T00:27:03-04:00",
+   "kind": "belief",
+   "prop": "A2",
+   "claim": "Rules in one of the 88 ECA equivalence classes time within 5% of each other on every backend, so sweeps can run 88 rules, not 256.",
+   "prior": 0.7,
+   "evidence": {
+    "id": "verdicts.jsonl:c65b8469e6667459#A2",
+    "ts": "2026-10-18T00:27:03-04:00",
+    "src": "verdicts.jsonl[64]",
+    "says": false,
+    "acc": 0.95
+   },
+   "prev": {
+    "p": 0.7,
+    "lit": true
+   },
+   "new": {
+    "p": 0.109375,
+    "lit": false
+   },
+   "rule": "Bayes conditioning; accepted literal flips: AGM revision (Levi: contract the opposite literal, expand; 1 atom changed)",
+   "prev_sha256": "b450bad6db58061a3e579c749a55cfb567bdf0b18045dc9dd7f8b0d1b7393b35",
+   "sha256": "24847245c5d6d38a2a64bd1895e22102348f94b8ea31f5461f59c235ef345ac2"
+  },
+  {
+   "ts": "2026-10-18T00:46:33-04:00",
+   "kind": "belief",
+   "prop": "A4",
+   "claim": "value.py v rows within one lane-hour are exchangeable: a permutation test of within-hour order on v gives p > 0.05.",
+   "prior": 0.6,
+   "evidence": {
+    "id": "verdicts.jsonl:303216d21521bbd5#A4",
+    "ts": "2026-10-18T00:46:33-04:00",
+    "src": "verdicts.jsonl[67]",
+    "says": false,
+    "acc": 0.95
+   },
+   "prev": {
+    "p": 0.6,
+    "lit": true
+   },
+   "new": {
+    "p": 0.073171,
+    "lit": false
+   },
+   "rule": "Bayes conditioning; accepted literal flips: AGM revision (Levi: contract the opposite literal, expand; 1 atom changed)",
+   "prev_sha256": "ebae3bf96407c721023577772350cabd99ff84f1d6c8c26b185e38e29a363018",
+   "sha256": "7152227f84f52478df9697dc09ba9fc0349f65946aa19dd7a9ac4f67fcf3bab9"
+  },
+  {
+   "ts": "2026-10-18T01:12:22-04:00",
+   "kind": "belief",
+   "prop": "LAP",
+   "claim": "The last full-day lap was faster than the full day before it.",
+   "prior": null,
+   "evidence": {
+    "id": "laps.jsonl:24277934582946e3#LAP",
+    "ts": "2026-10-18T01:12:22-04:00",
+    "src": "laps.jsonl[19]",
+    "says": false,
+    "acc": null
+   },
+   "prev": {
+    "lit": true
+   },
+   "new": {
+    "lit": false
+   },
+   "rule": "AGM revision (Levi: contract the opposite literal, expand; 1 atom changed)",
+   "prev_sha256": "6ee3f0051084313155cc36b7c6309eda7b630c2c69a820821755c0d17189b3ec",
+   "sha256": "75a69eb8be8bb82ecb04e27e0ec9066edea007855f07523db0a431514bf1a58c"
+  }
+ ]
+}
